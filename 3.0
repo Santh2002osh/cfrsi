@@ -1,0 +1,2 @@
+Requirement already satisfied: Werkzeug in C:\Users\Santhosh M\AppData\Local\Programs\Python\Python313\Lib\site-packages (3.1.9)
+Requirement already satisfied: markupsafe>=2.1.1 in C:\Users\Santhosh M\AppData\Local\Programs\Python\Python313\Lib\site-packages (from Werkzeug) (3.0.4)

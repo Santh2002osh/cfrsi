@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Student Registration | CFRSI{% endblock %}
+{% block content %}<section class="form-page"><div class="form-intro"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h1>Student<br><em>registration.</em></h1><p>Complete the form to apply for the CFRSI AI or ML training batch. Fields marked * are required.</p><div class="mini-facts"><span>3 months</span><span>540 learning hours</span><span>Zero-fee classroom training</span></div></div>
+<form class="form-card" method="post" enctype="multipart/form-data" id="registration-form">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}"><div class="form-heading"><div><span class="eyebrow">APPLICATION FORM</span><h2>Your details</h2></div><span class="required-note">* Required</span></div>
+<div class="form-grid">
+<label class="wide">Full name *<input name="full_name" required maxlength="120" value="{{ form.get('full_name','') if form else '' }}" autocomplete="name"></label>
+<label>Email address *<input type="email" name="email" required maxlength="160" value="{{ form.get('email','') if form else '' }}" autocomplete="email"></label>
+<label>Mobile number *<input type="tel" name="mobile" required pattern="\+?[0-9 ]{10,18}" placeholder="+91 9876543210" value="{{ form.get('mobile','') if form else '' }}" autocomplete="tel"></label>
+<label>Date of birth *<input type="date" name="date_of_birth" required max="{{ today }}" value="{{ form.get('date_of_birth','') if form else '' }}"></label>
+<label>Gender *<select name="gender" required><option value="">Select</option>{% for v in ['Female','Male','Non-binary','Prefer not to say'] %}<option {% if form and form.get('gender')==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label class="wide">Address *<textarea name="address" rows="2" required>{{ form.get('address','') if form else '' }}</textarea></label>
+<label>City *<input name="city" required value="{{ form.get('city','') if form else '' }}"></label>
+<label>State *<input name="state" required value="{{ form.get('state','') if form else '' }}"></label>
+<label>Highest educational qualification *<select name="qualification" required><option value="">Select qualification</option><option>B.Tech</option><option>B.Sc</option></select><small>Published eligibility: B.Tech or B.Sc.</small></label>
+<label>College name *<input name="college_name" required value="{{ form.get('college_name','') if form else '' }}"></label>
+<label>Graduation year *<input type="number" name="graduation_year" min="1950" max="{{ today[:4]|int + 8 }}" required value="{{ form.get('graduation_year','') if form else '' }}"></label>
+<label>Choose your batch *<select name="batch" required id="batch-select"><option value="">Select a program</option>{% for code,name,desc in batches %}<option value="{{ code }}" {% if (form and form.get('batch')==code) or request.args.get('batch')==code %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+<label>Coding experience *<select name="coding_experience" required><option value="">Select</option><option>No prior coding experience</option><option>Beginner</option><option>Some experience</option><option>Experienced</option></select></label>
+<label class="wide">Why do you want to join this program? *<textarea name="motivation" rows="4" maxlength="1500" required placeholder="Tell us about your learning goals...">{{ form.get('motivation','') if form else '' }}</textarea></label>
+<label class="wide">Upload resume (PDF, max 5 MB)<input type="file" name="resume" accept="application/pdf,.pdf"><small>PDF format only. Upload is optional.</small></label>
+<label class="wide password-field">Create dashboard password *<input type="password" name="password" minlength="8" required autocomplete="new-password"><small>At least 8 characters. Use this with your email to sign in and track your application.</small></label>
+<label class="consent wide"><input type="checkbox" name="consent" required><span>I confirm that the information provided is accurate and consent to CFRSI using it to process this application. *</span></label>
+</div><button class="btn btn-primary submit-btn" type="submit">Submit registration <span>↗</span></button><p class="privacy-note">Your registration is stored in the local application database. A unique registration ID will be shown after submission.</p></form></section>{% endblock %}
